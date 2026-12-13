@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property Enquiry - Nestora</title>
+  <meta name="description" content="Submit an enquiry for a property on Nestora. Demonstration prototype." />
+  <link rel="icon" type="image/png" href="assets/icons/nestora-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <main>
+    <section class="section enquiry-section" style="padding-top: 28px;">
+      <div class="container">
+        <div class="enquiry__header">
+          <a id="enquiry-back-link" href="index.html#listings" class="btn btn--outline btn--small">Back to Properties</a>
+          <h1 class="enquiry__header-title">Property Enquiry</h1>
+        </div>
+
+        <!-- Mobile summary (shown above form on mobile/tablet) -->
+        <div id="enquiry-property-summary" class="enquiry__summary-mobile"></div>
+
+        <div class="enquiry__body" id="enquiry-body">
+          <!-- Desktop summary (shown alongside form on desktop) -->
+          <aside class="enquiry__summary-wrapper" aria-label="Selected property summary">
+            <div id="enquiry-property-summary-desktop"></div>
+          </aside>
+
+          <!-- Enquiry Form -->
+          <div class="enquiry__form-wrapper">
+            <form id="enquiry-form" novalidate aria-label="Property enquiry form">
+              <h2 class="enquiry__form-title">Send an Enquiry</h2>
+              <p class="enquiry__form-intro">Fill in your details and our fictional advisor will confirm your viewing request in this demonstration.</p>
+
+              <div class="form__grid">
+                <div class="form__field">
+                  <label class="form__label" for="enquiry-name">Full Name <span class="form__required">*</span></label>
+                  <input type="text" id="enquiry-name" name="enquiry-name" placeholder="Enter your full name" aria-required="true" aria-describedby="enquiry-name-error" />
+                  <p class="form__error hidden" id="enquiry-name-error" role="alert"></p>
+                </div>
+
+                <div class="form__field">
+                  <label class="form__label" for="enquiry-email">Email Address <span class="form__required">*</span></label>
+                  <input type="email" id="enquiry-email" name="enquiry-email" placeholder="name@example.com" aria-required="true" aria-describedby="enquiry-email-error" />
+                  <p class="form__error hidden" id="enquiry-email-error" role="alert"></p>
+                </div>
+
+                <div class="form__field">
+                  <label class="form__label" for="enquiry-mobile">Mobile Number <span class="form__required">*</span></label>
+                  <input type="tel" id="enquiry-mobile" name="enquiry-mobile" placeholder="+91 98765 43210" aria-required="true" aria-describedby="enquiry-mobile-error" />
+                  <p class="form__error hidden" id="enquiry-mobile-error" role="alert"></p>
+                </div>
+
+                <div class="form__field">
+                  <label class="form__label" for="enquiry-contact-method">Preferred Contact Method <span class="form__required">*</span></label>
+                  <select id="enquiry-contact-method" name="enquiry-contact-method" aria-required="true" aria-describedby="enquiry-contact-method-error">
+                    <option value="">Select method</option>
+                    <option value="Call">Phone Call</option>
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="Email">Email</option>
+                  </select>
+                  <p class="form__error hidden" id="enquiry-contact-method-error" role="alert"></p>
+                </div>
+
+                <div class="form__field">
+                  <label class="form__label" for="enquiry-visit-date">Preferred Visit Date <span class="form__required">*</span></label>
+                  <input type="date" id="enquiry-visit-date" name="enquiry-visit-date" aria-required="true" aria-describedby="enquiry-visit-date-error" />
+                  <p class="form__error hidden" id="enquiry-visit-date-error" role="alert"></p>
+                </div>
+
+                <div class="form__field">
+                  <label class="form__label" for="enquiry-visitors">Number of Visitors <span class="form__required">*</span></label>
+                  <select id="enquiry-visitors" name="enquiry-visitors" aria-required="true" aria-describedby="enquiry-visitors-error">
+                    <option value="">Select visitors</option>
+                    <option value="1">1 Visitor</option>
+                    <option value="2">2 Visitors</option>
+                    <option value="3">3 Visitors</option>
+                    <option value="4+">4+ Visitors</option>
+                  </select>
+                  <p class="form__error hidden" id="enquiry-visitors-error" role="alert"></p>
+                </div>
+              </div>
+
+              <div class="form__field form__field--message">
+                <div class="form__label-row">
+                  <label class="form__label" for="enquiry-message">Message <span class="form__required">*</span></label>
+                  <span class="form__char-hint" id="enquiry-message-hint">Min 10 characters</span>
+                </div>
+                <textarea id="enquiry-message" name="enquiry-message" rows="4" placeholder="Share your questions or preferred viewing time..." aria-required="true" aria-describedby="enquiry-message-error enquiry-message-hint"></textarea>
+                <p class="form__error hidden" id="enquiry-message-error" role="alert"></p>
+              </div>
+
+              <div class="form__field form__field--consent-wrap">
+                <div class="form__field--consent">
+                  <input type="checkbox" id="enquiry-privacy" name="enquiry-privacy" aria-required="true" aria-describedby="enquiry-privacy-error" />
+                  <label class="form__label form__label--consent" for="enquiry-privacy">
+                    I consent to Nestora storing my submitted demonstration details locally to simulate this enquiry. <span class="form__required">*</span>
+                  </label>
+                </div>
+                <p class="form__error hidden" id="enquiry-privacy-error" role="alert"></p>
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--large form__submit" id="enquiry-submit-btn">Submit Enquiry</button>
+              <p class="form__disclaimer">Frontend prototype only. Enquiries are simulated and stored in browser localStorage—never transmitted to a real agent.</p>
+            </form>
+          </div>
+        </div>
+
+        <div id="enquiry-root" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/enquiry.js"></script>
+</body>
+</html>

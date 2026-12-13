@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nestora | Find a Place. Build a Life.</title>
+  <meta name="description" content="Nestora - Premium real estate listing platform. Discover homes, apartments, villas and plots in Chennai." />
+  <link rel="icon" type="image/png" href="assets/icons/nestora-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <div id="loading-overlay" class="loading-overlay hidden" role="status" aria-live="polite">
+    <div class="loading-spinner" aria-hidden="true"></div>
+    <p class="loading-text">Loading properties...</p>
+  </div>
+
+  <main id="main-content">
+    <div id="hero-search-root"></div>
+
+    <!-- Featured properties -->
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section__header">
+          <h2 class="section__title">Featured Properties</h2>
+          <p class="section__subtitle">Handpicked premium demonstration listings for discerning home seekers.</p>
+        </div>
+        <div class="property-grid" id="featured-grid"></div>
+      </div>
+    </section>
+
+    <!-- Listings & filters -->
+    <section class="section listings-section" id="listings">
+      <div class="container">
+        <div class="listings__header">
+          <div>
+            <h2 class="section__title" id="listings-title">Explore Properties</h2>
+            <p class="section__subtitle" id="listings-subtitle">Search, filter, and sort across our Chennai residential showcase.</p>
+          </div>
+          <div class="listings__toolbar-actions">
+            <div class="status-tabs" role="group" aria-label="Listing type filter">
+              <button type="button" class="status-tab is-active" data-status-tab="All" aria-pressed="true">All</button>
+              <button type="button" class="status-tab" data-status-tab="For Sale" aria-pressed="false">Buy</button>
+              <button type="button" class="status-tab" data-status-tab="For Rent" aria-pressed="false">Rent</button>
+            </div>
+            <div class="listings__controls">
+              <label class="select-label" for="filter-per-page">Show</label>
+              <select id="filter-per-page" aria-label="Properties per page">
+                <option value="20" selected>All (20)</option>
+                <option value="12">12 per page</option>
+                <option value="8">8 per page</option>
+              </select>
+              <label class="select-label" for="filter-sort">Sort by</label>
+              <select id="filter-sort" aria-label="Sort properties">
+                <option value="newest">Newest First</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn--outline filters-toggle-btn" id="btn-toggle-filters" aria-expanded="false" aria-controls="filters-panel">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          Show / Hide Filters
+        </button>
+
+        <div class="listings__body">
+          <aside class="filters-panel" id="filters-panel" aria-label="Property filters panel">
+            <div class="filters-panel__header">
+              <h3 class="filters-panel__title">Filter Properties</h3>
+              <button type="button" class="btn btn--outline btn--small" id="btn-reset-filters">Reset Filters</button>
+            </div>
+            <form class="filters-form" id="search-form" aria-label="Property filters">
+              <div class="filter__group">
+                <label class="filter__label" for="filter-location">Location</label>
+                <input type="text" id="filter-location" list="location-options" placeholder="Adyar, OMR, ECR..." aria-label="Location" />
+              </div>
+              <div class="filter__group">
+                <label class="filter__label" for="filter-type">Property Type</label>
+                <select id="filter-type" aria-label="Property type">
+                  <option value="All Properties">All Properties</option>
+                  <option value="Apartment">Apartment</option>
+                  <option value="Independent House">Independent House</option>
+                  <option value="Villa">Villa</option>
+                  <option value="Studio Apartment">Studio Apartment</option>
+                  <option value="Plot/Land">Plot/Land</option>
+                </select>
+              </div>
+              <div class="filter__group filter__group--two">
+                <div>
+                  <label class="filter__label" for="filter-min-price">Min Price</label>
+                  <select id="filter-min-price" aria-label="Minimum price">
+                    <option value="">No Min</option>
+                    <option value="3000000">₹30 Lakh</option>
+                    <option value="5000000">₹50 Lakh</option>
+                    <option value="7500000">₹75 Lakh</option>
+                    <option value="10000000">₹1 Cr</option>
+                    <option value="15000000">₹1.5 Cr</option>
+                    <option value="20000000">₹2 Cr</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="filter__label" for="filter-max-price">Max Price</label>
+                  <select id="filter-max-price" aria-label="Maximum price">
+                    <option value="">No Max</option>
+                    <option value="5000000">₹50 Lakh</option>
+                    <option value="7500000">₹75 Lakh</option>
+                    <option value="10000000">₹1 Cr</option>
+                    <option value="15000000">₹1.5 Cr</option>
+                    <option value="20000000">₹2 Cr</option>
+                    <option value="30000000">₹3 Cr</option>
+                  </select>
+                </div>
+              </div>
+              <div class="filter__group filter__group--two">
+                <div>
+                  <label class="filter__label" for="filter-bedrooms">Bedrooms</label>
+                  <select id="filter-bedrooms" aria-label="Bedrooms">
+                    <option value="">Any</option>
+                    <option value="1">1+</option>
+                    <option value="2">2+</option>
+                    <option value="3">3+</option>
+                    <option value="4">4+</option>
+                    <option value="5">5+</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="filter__label" for="filter-bathrooms">Bathrooms</label>
+                  <select id="filter-bathrooms" aria-label="Bathrooms">
+                    <option value="">Any</option>
+                    <option value="1">1+</option>
+                    <option value="2">2+</option>
+                    <option value="3">3+</option>
+                    <option value="4">4+</option>
+                  </select>
+                </div>
+              </div>
+              <div class="filter__group">
+                <label class="filter__label" for="filter-min-area">Min Built-up Area (sq.ft.)</label>
+                <input type="number" min="0" step="100" id="filter-min-area" placeholder="e.g. 1000" aria-label="Minimum built-up area" />
+              </div>
+              <div class="filter__actions">
+                <button type="submit" class="btn btn--primary" id="btn-search">Search</button>
+                <button type="button" class="btn btn--outline" id="btn-clear-filters">Clear Filters</button>
+              </div>
+              <p class="filter__hint">Combine multiple filters to narrow results instantaneously.</p>
+            </form>
+          </aside>
+
+          <div class="listings__results">
+            <div class="results-toolbar">
+              <span class="results-count" id="results-count" aria-live="polite"></span>
+            </div>
+            <div class="property-grid" id="property-grid"></div>
+            <div id="pagination-root"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Saved properties view -->
+    <section class="section saved-section" id="saved">
+      <div class="container">
+        <div class="section__header">
+          <h2 class="section__title">Saved Properties</h2>
+          <p class="section__subtitle">Your shortlisted homes, saved locally in your browser.</p>
+        </div>
+        <div class="property-grid" id="saved-grid"></div>
+      </div>
+    </section>
+
+    <!-- Why Choose Nestora -->
+    <section class="section why-section" id="about">
+      <div class="container">
+        <div class="section__header">
+          <h2 class="section__title">Why Choose Nestora?</h2>
+          <p class="section__subtitle">A refined residential discovery experience designed around clarity and trust.</p>
+        </div>
+        <div class="why__grid">
+          <article class="why__card">
+            <div class="why__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+            </div>
+            <h3 class="why__title">Verified Listing Structure</h3>
+            <p class="why__text">Clear specifications, square footage, amenities, and locality highlights organized consistently on every listing.</p>
+          </article>
+          <article class="why__card">
+            <div class="why__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13A4 4 0 0 1 20 21v2"></path></svg>
+            </div>
+            <h3 class="why__title">Transparent Pricing</h3>
+            <p class="why__text">Filter effortlessly across Indian Rupee brackets in Lakhs and Crores with instant price-based sorting.</p>
+          </article>
+          <article class="why__card">
+            <div class="why__icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            </div>
+            <h3 class="why__title">Dedicated Advisors</h3>
+            <p class="why__text">Connect directly with a property representative from any listing detail page to schedule a visit.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Property categories -->
+    <section class="section categories-section" id="categories">
+      <div class="container">
+        <div class="section__header">
+          <h2 class="section__title">Property Categories</h2>
+          <p class="section__subtitle">Select a category to filter matching homes immediately.</p>
+        </div>
+        <div class="categories__grid">
+          <div class="category-card" data-category-type="Apartment" role="button" tabindex="0" aria-label="Filter by Apartments">
+            <div class="category-card__image"></div>
+            <div class="category-card__content">
+              <span class="category-card__count">0 listings</span>
+              <h3 class="category-card__title">Apartments</h3>
+              <p class="category-card__text">Modern apartments across Chennai.</p>
+            </div>
+          </div>
+          <div class="category-card" data-category-type="Villa" role="button" tabindex="0" aria-label="Filter by Villas">
+            <div class="category-card__image"></div>
+            <div class="category-card__content">
+              <span class="category-card__count">0 listings</span>
+              <h3 class="category-card__title">Villas</h3>
+              <p class="category-card__text">Independent villas with gardens.</p>
+            </div>
+          </div>
+          <div class="category-card" data-category-type="Independent House" role="button" tabindex="0" aria-label="Filter by Independent Houses">
+            <div class="category-card__image"></div>
+            <div class="category-card__content">
+              <span class="category-card__count">0 listings</span>
+              <h3 class="category-card__title">Independent Houses</h3>
+              <p class="category-card__text">Spacious independent homes.</p>
+            </div>
+          </div>
+          <div class="category-card" data-category-type="Studio Apartment" role="button" tabindex="0" aria-label="Filter by Studio Apartments">
+            <div class="category-card__image"></div>
+            <div class="category-card__content">
+              <span class="category-card__count">0 listings</span>
+              <h3 class="category-card__title">Studio Apartments</h3>
+              <p class="category-card__text">Compact studios for professionals.</p>
+            </div>
+          </div>
+          <div class="category-card" data-category-type="Plot/Land" role="button" tabindex="0" aria-label="Filter by Plots and Land">
+            <div class="category-card__image"></div>
+            <div class="category-card__content">
+              <span class="category-card__count">0 listings</span>
+              <h3 class="category-card__title">Plots / Land</h3>
+              <p class="category-card__text">Residential plots for custom builds.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section how-section">
+      <div class="container">
+        <div class="section__header">
+          <h2 class="section__title">How It Works</h2>
+          <p class="section__subtitle">Three simple steps to discover and enquire about your next home.</p>
+        </div>
+        <div class="how__steps">
+          <div class="how__step">
+            <div class="how__step-number">01</div>
+            <h3 class="how__step-title">Search</h3>
+            <p class="how__step-text">Use combined filters to narrow properties by location, price, bedrooms, and built-up area.</p>
+          </div>
+          <div class="how__step">
+            <div class="how__step-number">02</div>
+            <h3 class="how__step-title">Explore</h3>
+            <p class="how__step-text">Inspect high-resolution galleries, amenities, specifications, and related properties.</p>
+          </div>
+          <div class="how__step">
+            <div class="how__step-number">03</div>
+            <h3 class="how__step-title">Enquire</h3>
+            <p class="how__step-text">Save your favourites and submit a visit enquiry directly to the assigned advisor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials-section">
+      <div class="container">
+        <div class="section__header">
+          <h2 class="section__title">What Our Clients Say</h2>
+          <p class="section__subtitle">Fictional testimonials illustrating the Nestora homeowner experience.</p>
+        </div>
+        <div class="testimonials__grid">
+          <article class="testimonial__card">
+            <div class="testimonial__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testimonial__text">"Nestora made finding our family home in Adyar simple and stress-free. Filtering by bedrooms and price saved us hours."</p>
+            <div class="testimonial__author">
+              <strong>Karthik &amp; Meera Reddy</strong>
+              <span>Fictional Homeowner Persona</span>
+            </div>
+          </article>
+          <article class="testimonial__card">
+            <div class="testimonial__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testimonial__text">"Clean layout and clear pricing tiers. Comparing apartments near OMR and shortlisting favourites felt effortless."</p>
+            <div class="testimonial__author">
+              <strong>Sneha Nair</strong>
+              <span>Fictional Software Engineer Persona</span>
+            </div>
+          </article>
+          <article class="testimonial__card">
+            <div class="testimonial__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="testimonial__text">"The property detail galleries and instant enquiry form made scheduling a weekend visit seamless."</p>
+            <div class="testimonial__author">
+              <strong>Arun Prakash</strong>
+              <span>Fictional Business Owner Persona</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-banner">
+          <div class="contact-banner__content">
+            <h2 class="contact-banner__title">Ready to Schedule a Viewing?</h2>
+            <p class="contact-banner__text">Have questions about a property or want to request a walkthrough? Send a demonstration enquiry or inspect our low-fidelity wireframes.</p>
+          </div>
+          <div class="contact-banner__actions">
+            <a href="enquiry.html?id=P-1001" class="btn btn--primary btn--large">Enquire Now</a>
+            <a href="wireframe.html" class="btn btn--outline btn--large contact-banner__btn-secondary">View Wireframes</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    window.Nestora.initApp();
+  </script>
+</body>
+</html>

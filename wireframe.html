@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nestora - Low-Fidelity Wireframes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/icons/nestora-logo.png" />
+  <link rel="stylesheet" href="css/wireframe.css" />
+</head>
+<body>
+  <nav class="wf-nav">
+    <div class="wf-nav__container">
+      <div class="wf-nav__logo">NESTORA — WIREFRAMES</div>
+      <div class="wf-actions">
+        <div class="wf-nav__menu">
+          <a href="#search" class="wf-nav__link">Search</a>
+          <a href="#details" class="wf-nav__link">Details</a>
+          <a href="#enquiry" class="wf-nav__link">Enquiry</a>
+        </div>
+        <a href="index.html" class="wf-btn-outline" style="display:inline-flex;align-items:center;">Live Prototype</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Screen 1: Property Search -->
+  <section class="section" id="search">
+    <div class="container">
+      <h2 class="wf-title">Screen 1 — Property Search &amp; Listings</h2>
+      <p class="wf-subtitle">Low-fidelity wireframe: search, filters, listings, pagination.</p>
+
+      <div class="wf-hero">
+        <div class="wf-hero__inner">
+          <div class="wf-hero__content">
+            <div class="wf-hero__badge">Residential Properties</div>
+            <h1 class="wf-hero__title">Find a Place.<br>Build a Life.</h1>
+            <div class="wf-hero__subtitle">
+              <div class="wf-line long"></div>
+              <div class="wf-line medium"></div>
+            </div>
+            <div class="wf-hero__search">
+              <label class="wf-label">Location</label>
+              <input type="text" class="wf-input" placeholder="Adyar, OMR..." />
+              <label class="wf-label">Property Type</label>
+              <input type="text" class="wf-input" placeholder="All" />
+              <label class="wf-label">Bedrooms</label>
+              <input type="text" class="wf-input" placeholder="Any" />
+              <button class="wf-btn">Search Properties</button>
+            </div>
+          </div>
+          <div class="wf-hero__image">
+            <div class="wf-img" style="height:560px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wf-listings">
+        <aside class="wf-filters">
+          <div class="wf-filters__title">Filters</div>
+          <div class="wf-field">
+            <label class="wf-label">Location</label>
+            <input type="text" class="wf-input" />
+          </div>
+          <div class="wf-field">
+            <label class="wf-label">Property Type</label>
+            <input type="text" class="wf-input" />
+          </div>
+          <div class="wf-field">
+            <label class="wf-label">Price Range</label>
+            <input type="text" class="wf-input" />
+          </div>
+          <div class="wf-field">
+            <label class="wf-label">Bedrooms</label>
+            <input type="text" class="wf-input" />
+          </div>
+          <div class="wf-field">
+            <label class="wf-label">Min Area</label>
+            <input type="text" class="wf-input" />
+          </div>
+          <div class="wf-actions">
+            <button class="wf-btn">Search</button>
+            <button class="wf-btn-outline">Reset</button>
+          </div>
+        </aside>
+
+        <div class="wf-listings__results">
+          <div class="wf-toolbar">
+            <div class="wf-line short"></div>
+          </div>
+          <div class="wf-card-grid" id="wf-search-grid"></div>
+          <div class="wf-pagination">
+            <button class="wf-btn-outline">Previous</button>
+            <div class="wf-line" style="width:80px;"></div>
+            <button class="wf-btn-outline">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 2: Property Details -->
+  <section class="section" id="details">
+    <div class="container">
+      <h2 class="wf-title">Screen 2 — Property Details</h2>
+      <p class="wf-subtitle">Low-fidelity wireframe: gallery, info, amenities, enquire, related.</p>
+
+      <div class="wf-back">
+        <a href="#search" class="wf-btn-outline">← Back to Search</a>
+      </div>
+
+      <div class="wf-details">
+        <div class="wf-details__gallery">
+          <div class="wf-details__thumbs">
+            <div class="wf-details__thumb"></div>
+            <div class="wf-details__thumb"></div>
+            <div class="wf-details__thumb"></div>
+            <div class="wf-details__thumb"></div>
+          </div>
+        </div>
+
+        <div class="wf-details__info">
+          <h2 class="wf-details__title">Modern Family Villa — Adyar</h2>
+          <div class="wf-details__price">₹1.2 Cr</div>
+          <div class="wf-details__specs">
+            <div class="wf-line short"></div>
+            <div class="wf-line short"></div>
+            <div class="wf-line short"></div>
+            <div class="wf-line short"></div>
+          </div>
+          <div class="wf-details__desc">
+            <div class="wf-line long"></div>
+            <div class="wf-line medium"></div>
+            <div class="wf-line long"></div>
+            <div class="wf-line medium"></div>
+            <div class="wf-line long"></div>
+          </div>
+
+          <h3 style="font-size:1rem;font-weight:700;margin:20px 0 10px;">Amenities</h3>
+          <div class="wf-amenities">
+            <div class="wf-amenity">Parking</div>
+            <div class="wf-amenity">Swimming Pool</div>
+            <div class="wf-amenity">Garden</div>
+            <div class="wf-amenity">Security</div>
+            <div class="wf-amenity">Power Backup</div>
+            <div class="wf-amenity">Balcony</div>
+          </div>
+
+          <button class="wf-btn" style="width:100%;margin-top:20px;">Enquire Now</button>
+        </div>
+      </div>
+
+      <div class="wf-related">
+        <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:16px;">Related Properties</h3>
+        <div class="wf-card-grid" id="wf-related-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 3: Property Enquiry -->
+  <section class="section" id="enquiry">
+    <div class="container">
+      <h2 class="wf-title">Screen 3 — Property Enquiry</h2>
+      <p class="wf-subtitle">Low-fidelity wireframe: property summary + enquiry form.</p>
+
+      <div class="wf-back">
+        <a href="#search" class="wf-btn-outline">← Back to Search</a>
+      </div>
+
+      <div class="enquiry__body">
+        <div class="wf-enquiry-summary">
+          <div class="wf-img"></div>
+          <div class="wf-line medium"></div>
+          <div class="wf-line short"></div>
+          <div class="wf-line short"></div>
+        </div>
+
+        <div class="wf-enquiry-form">
+          <h2>Send an Enquiry</h2>
+          <div class="wf-field">
+            <label class="wf-label">Full Name</label>
+            <input type="text" class="wf-input" />
+          </div>
+          <div class="wf-field">
+            <label class="wf-label">Email Address</label>
+            <input type="email" class="wf-input" />
+          </div>
+          <div class="wf-field">
+            <label class="wf-label">Mobile Number</label>
+            <input type="tel" class="wf-input" />
+          </div>
+          <div class="wf-field">
+            <label class="wf-label">Preferred Contact Method</label>
+            <input type="text" class="wf-input" />
+          </div>
+          <div class="wf-field">
+            <label class="wf-label">Preferred Visit Date</label>
+            <input type="text" class="wf-input" />
+          </div>
+          <div class="wf-field">
+            <label class="wf-label">Number of Visitors</label>
+            <input type="text" class="wf-input" />
+          </div>
+          <div class="wf-field">
+            <label class="wf-label">Message</label>
+            <textarea class="wf-input" style="height:90px;"></textarea>
+          </div>
+          <div class="wf-field" style="flex-direction:row;align-items:center;gap:8px;">
+            <input type="checkbox" style="width:16px;height:16px;background:#e8e8e8;border:1px solid #ccc;" />
+            <label class="wf-label" style="margin:0;">I consent to privacy policy</label>
+          </div>
+          <button class="wf-btn">Submit Enquiry</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Success state -->
+  <section class="section" style="padding:0;">
+    <div class="container">
+      <div class="wf-success">
+        <div class="wf-success__icon"></div>
+        <h2>Enquiry Submitted Successfully</h2>
+        <p>Thank you for your enquiry. A reference has been generated.</p>
+        <div class="wf-line" style="max-width:240px;margin:0 auto;"></div>
+        <div class="wf-success-actions" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <button class="wf-btn">Back to Properties</button>
+          <button class="wf-btn-outline">New Enquiry</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="wf-footer">
+    <div class="wf-footer__container">
+      <div>
+        <div class="wf-nav__logo" style="color:#fff;margin-bottom:12px;">NESTORA</div>
+        <div class="wf-line short"></div>
+      </div>
+      <div>
+        <div class="wf-footer__heading">Explore</div>
+        <div class="wf-footer__list">
+          <a href="#">Home</a>
+          <a href="#">Buy</a>
+          <a href="#">Rent</a>
+          <a href="#">About</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+      <div>
+        <div class="wf-footer__heading">Support</div>
+        <div class="wf-footer__list">
+          <a href="#">Help Centre</a>
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+        </div>
+      </div>
+      <div>
+        <div class="wf-footer__heading">Contact</div>
+        <div class="wf-footer__list">
+          <a href="#">support@nestora.in</a>
+          <a href="#">+91 90000 00000</a>
+          <a href="#">Chennai, India</a>
+        </div>
+      </div>
+    </div>
+    <div class="wf-footer__bottom">Nestora — Low-Fidelity Wireframe (Demonstration)</div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script>
+    (function () {
+      const PROPERTIES = (window.NestoraData && window.NestoraData.PROPERTIES) || [];
+
+      function renderCardGrid(containerId, items) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = "";
+        items.forEach((p) => {
+          const card = document.createElement("article");
+          card.className = "wf-card";
+          card.innerHTML = `
+            <div class="wf-card__img wf-img"></div>
+            <div class="wf-card__body">
+              <div class="wf-card__title">${p.title}</div>
+              <div class="wf-card__line"></div>
+              <div class="wf-card__line" style="width:45%;"></div>
+              <div class="wf-card__actions">
+                <button type="button" class="wf-btn-outline">Save</button>
+                <button type="button" class="wf-btn">Details</button>
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      }
+
+      renderCardGrid("wf-search-grid", PROPERTIES.slice(0, 6));
+      renderCardGrid("wf-related-grid", PROPERTIES.slice(1, 4));
+    })();
+  </script>
+</body>
+</html>

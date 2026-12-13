@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard (User &amp; Admin) - Nestora</title>
+  <meta name="description" content="Manage saved homes, enquiries, listings, and portfolio analytics in the Nestora User and Admin Dashboard." />
+  <link rel="icon" type="image/png" href="assets/icons/nestora-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="nav-root"></div>
+
+  <main class="dashboard-main">
+    <section class="section dashboard-section">
+      <div class="container">
+        <!-- Dashboard Header & Role Switcher -->
+        <div class="dashboard__header">
+          <div>
+            <span class="dashboard__eyebrow">Frontend Prototype Workspace</span>
+            <h1 class="dashboard__title">Nestora Dashboard</h1>
+            <p class="dashboard__subtitle">Switch between the User Dashboard (saved homes &amp; enquiries) and Admin Dashboard (listings, enquiries &amp; analytics).</p>
+          </div>
+          <div class="dashboard__role-switch" role="tablist" aria-label="Dashboard role switcher">
+            <button type="button" class="role-tab is-active" id="tab-user" role="tab" aria-selected="true" aria-controls="user-dashboard-view" data-role-tab="user">
+              User Dashboard
+            </button>
+            <button type="button" class="role-tab" id="tab-admin" role="tab" aria-selected="false" aria-controls="admin-dashboard-view" data-role-tab="admin">
+              Admin Dashboard
+            </button>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             USER DASHBOARD
+             =============================================================== -->
+        <div id="user-dashboard-view" role="tabpanel" aria-labelledby="tab-user">
+          <div class="kpi-grid" id="user-kpi-grid"></div>
+
+          <div class="dashboard-grid">
+            <!-- Saved Properties Shortlist -->
+            <div class="dash-card dash-card--wide">
+              <div class="dash-card__header">
+                <div>
+                  <h2 class="dash-card__title">My Saved Properties</h2>
+                  <p class="dash-card__desc">Homes you shortlisted on Nestora, persisted in localStorage.</p>
+                </div>
+                <a href="index.html#listings" class="btn btn--outline btn--small">Browse All Listings</a>
+              </div>
+              <div id="user-saved-list" class="dash-saved-grid"></div>
+            </div>
+
+            <!-- My Enquiries & Visits -->
+            <div class="dash-card">
+              <div class="dash-card__header">
+                <div>
+                  <h2 class="dash-card__title">My Enquiries &amp; Scheduled Visits</h2>
+                  <p class="dash-card__desc">Track status updates and manage your submitted viewing requests.</p>
+                </div>
+                <a href="enquiry.html?id=P-1001" class="btn btn--primary btn--small">+ New Enquiry</a>
+              </div>
+              <div id="user-enquiries-list"></div>
+            </div>
+
+            <!-- User Profile & Search Preferences -->
+            <div class="dash-card">
+              <div class="dash-card__header">
+                <div>
+                  <h2 class="dash-card__title">Profile &amp; Search Preferences</h2>
+                  <p class="dash-card__desc">Save your preferred Chennai locality and budget to jump straight to matching listings.</p>
+                </div>
+              </div>
+              <form id="user-prefs-form" class="dash-form" novalidate>
+                <div class="form__grid">
+                  <div class="form__field">
+                    <label class="form__label" for="pref-name">Full Name</label>
+                    <input type="text" id="pref-name" placeholder="e.g. Priya Rao" />
+                  </div>
+                  <div class="form__field">
+                    <label class="form__label" for="pref-email">Email Address</label>
+                    <input type="email" id="pref-email" placeholder="priya@example.com" />
+                  </div>
+                  <div class="form__field">
+                    <label class="form__label" for="pref-location">Preferred Locality</label>
+                    <select id="pref-location">
+                      <option value="">Any Locality</option>
+                      <option value="Adyar">Adyar</option>
+                      <option value="Velachery">Velachery</option>
+                      <option value="Anna Nagar">Anna Nagar</option>
+                      <option value="OMR">OMR</option>
+                      <option value="Tambaram">Tambaram</option>
+                      <option value="Porur">Porur</option>
+                      <option value="ECR">ECR</option>
+                      <option value="Sholinganallur">Sholinganallur</option>
+                    </select>
+                  </div>
+                  <div class="form__field">
+                    <label class="form__label" for="pref-type">Preferred Property Type</label>
+                    <select id="pref-type">
+                      <option value="All Properties">All Properties</option>
+                      <option value="Apartment">Apartment</option>
+                      <option value="Independent House">Independent House</option>
+                      <option value="Villa">Villa</option>
+                      <option value="Studio Apartment">Studio Apartment</option>
+                      <option value="Plot/Land">Plot/Land</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="dash-form__actions">
+                  <button type="submit" class="btn btn--primary btn--small">Save Preferences</button>
+                  <button type="button" class="btn btn--outline btn--small" id="btn-find-matching">Find Matching Homes</button>
+                  <span id="pref-save-status" class="dash-status-msg" aria-live="polite"></span>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             ADMIN DASHBOARD
+             =============================================================== -->
+        <div id="admin-dashboard-view" class="hidden" role="tabpanel" aria-labelledby="tab-admin">
+          <div class="kpi-grid" id="admin-kpi-grid"></div>
+
+          <div class="dashboard-grid">
+            <!-- Add New Listing -->
+            <div class="dash-card dash-card--wide">
+              <div class="dash-card__header">
+                <div>
+                  <h2 class="dash-card__title">Add New Property Listing</h2>
+                  <p class="dash-card__desc">Publish a new demonstration property directly into the live Nestora catalogue.</p>
+                </div>
+                <button type="button" class="btn btn--outline btn--small" id="btn-toggle-add-form" aria-expanded="true">Hide Form</button>
+              </div>
+
+              <form id="admin-add-property-form" class="dash-form" novalidate>
+                <div class="form__grid dash-form__grid--3">
+                  <div class="form__field">
+                    <label class="form__label" for="admin-prop-title">Property Title <span class="form__required">*</span></label>
+                    <input type="text" id="admin-prop-title" placeholder="e.g. Marina Sky Residence" required />
+                    <p class="form__error hidden" id="admin-prop-title-error" role="alert"></p>
+                  </div>
+                  <div class="form__field">
+                    <label class="form__label" for="admin-prop-location">Location <span class="form__required">*</span></label>
+                    <select id="admin-prop-location" required>
+                      <option value="Adyar">Adyar</option>
+                      <option value="Velachery">Velachery</option>
+                      <option value="Anna Nagar">Anna Nagar</option>
+                      <option value="OMR">OMR</option>
+                      <option value="Tambaram">Tambaram</option>
+                      <option value="Porur">Porur</option>
+                      <option value="ECR">ECR</option>
+                      <option value="Sholinganallur">Sholinganallur</option>
+                    </select>
+                  </div>
+                  <div class="form__field">
+                    <label class="form__label" for="admin-prop-type">Property Type <span class="form__required">*</span></label>
+                    <select id="admin-prop-type" required>
+                      <option value="Apartment">Apartment</option>
+                      <option value="Villa">Villa</option>
+                      <option value="Independent House">Independent House</option>
+                      <option value="Studio Apartment">Studio Apartment</option>
+                      <option value="Plot/Land">Plot/Land</option>
+                    </select>
+                  </div>
+                  <div class="form__field">
+                    <label class="form__label" for="admin-prop-status">Listing Status <span class="form__required">*</span></label>
+                    <select id="admin-prop-status" required>
+                      <option value="For Sale">For Sale</option>
+                      <option value="For Rent">For Rent</option>
+                    </select>
+                  </div>
+                  <div class="form__field">
+                    <label class="form__label" for="admin-prop-price">Price in ₹ (e.g. 9200000 or 45000) <span class="form__required">*</span></label>
+                    <input type="number" min="1000" step="1000" id="admin-prop-price" placeholder="9200000" required />
+                    <p class="form__error hidden" id="admin-prop-price-error" role="alert"></p>
+                  </div>
+                  <div class="form__field">
+                    <label class="form__label" for="admin-prop-area">Built-up Area (sq.ft.) <span class="form__required">*</span></label>
+                    <input type="number" min="100" step="50" id="admin-prop-area" placeholder="1650" required />
+                    <p class="form__error hidden" id="admin-prop-area-error" role="alert"></p>
+                  </div>
+                  <div class="form__field">
+                    <label class="form__label" for="admin-prop-beds">Bedrooms</label>
+                    <input type="number" min="0" max="10" id="admin-prop-beds" value="3" />
+                  </div>
+                  <div class="form__field">
+                    <label class="form__label" for="admin-prop-baths">Bathrooms</label>
+                    <input type="number" min="0" max="10" id="admin-prop-baths" value="2" />
+                  </div>
+                  <div class="form__field">
+                    <label class="form__label" for="admin-prop-photo">Real Photo Preset</label>
+                    <select id="admin-prop-photo">
+                      <option value="apartment">Modern Apartment Exterior</option>
+                      <option value="villa">Luxury Villa &amp; Pool</option>
+                      <option value="house">Independent House Estate</option>
+                      <option value="studio">Contemporary Studio Interior</option>
+                      <option value="penthouse">Skyline Penthouse Living</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form__field" style="margin-top: 12px;">
+                  <label class="form__label" for="admin-prop-desc">Description</label>
+                  <textarea id="admin-prop-desc" rows="2" placeholder="Describe architectural highlights, ventilation, and locality conveniences..."></textarea>
+                </div>
+
+                <div class="dash-form__checks">
+                  <label class="dash-check">
+                    <input type="checkbox" id="admin-prop-featured" />
+                    <span>Mark as Featured</span>
+                  </label>
+                  <label class="dash-check">
+                    <input type="checkbox" id="admin-prop-new" checked />
+                    <span>Mark as New</span>
+                  </label>
+                </div>
+
+                <div class="dash-form__actions">
+                  <button type="submit" class="btn btn--primary">Publish Listing</button>
+                  <span id="admin-add-status" class="dash-status-msg" aria-live="polite"></span>
+                </div>
+              </form>
+            </div>
+
+            <!-- Listings Inventory Management -->
+            <div class="dash-card dash-card--wide">
+              <div class="dash-card__header">
+                <div>
+                  <h2 class="dash-card__title">Manage Property Inventory (<span id="admin-inventory-count">20</span>)</h2>
+                  <p class="dash-card__desc">Toggle Featured/New badges, update listing status, or remove listings.</p>
+                </div>
+                <div class="dash-header-tools">
+                  <input type="search" id="admin-search-listings" class="dash-search-input" placeholder="Filter by ID, title, locality..." aria-label="Filter inventory listings" />
+                  <button type="button" class="btn btn--outline btn--small" id="btn-reset-inventory">Reset to Default 20</button>
+                </div>
+              </div>
+              <div class="dash-table-wrap">
+                <table class="dash-table" aria-label="Property inventory table">
+                  <thead>
+                    <tr>
+                      <th>Property</th>
+                      <th>Locality &amp; Type</th>
+                      <th>Price</th>
+                      <th>Status</th>
+                      <th>Badges</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-listings-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Enquiry Triage Management -->
+            <div class="dash-card">
+              <div class="dash-card__header">
+                <div>
+                  <h2 class="dash-card__title">Enquiry &amp; Visit Requests (<span id="admin-enquiry-count">0</span>)</h2>
+                  <p class="dash-card__desc">Review incoming leads and update visit statuses.</p>
+                </div>
+                <button type="button" class="btn btn--outline btn--small" id="btn-seed-enquiries">Load Sample Leads</button>
+              </div>
+              <div id="admin-enquiries-list"></div>
+            </div>
+
+            <!-- Portfolio Analytics -->
+            <div class="dash-card">
+              <div class="dash-card__header">
+                <div>
+                  <h2 class="dash-card__title">Portfolio Analytics</h2>
+                  <p class="dash-card__desc">Live distribution across Chennai localities and property categories.</p>
+                </div>
+              </div>
+              <div id="admin-analytics-charts" class="analytics-panels"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-root"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

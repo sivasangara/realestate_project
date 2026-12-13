@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <rect width="800" height="520" fill="#E8EEF5"/>
+  <rect y="380" width="800" height="140" fill="#D4E0EC"/>
+  <path d="M160 380V220L400 100L640 220V380H160Z" fill="#142D4E"/>
+  <path d="M130 230L400 90L670 230L652 256L400 124L148 256L130 230Z" fill="#20A779"/>
+  <rect x="355" y="275" width="90" height="105" rx="6" fill="#203F63"/>
+  <rect x="220" y="245" width="84" height="68" rx="6" fill="#E8F7F0"/>
+  <rect x="496" y="245" width="84" height="68" rx="6" fill="#E8F7F0"/>
+  <text x="400" y="452" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#142D4E">NESTORA RESIDENCE</text>
+  <text x="400" y="482" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" fill="#718096">Architectural Preview</text>
+</svg>
